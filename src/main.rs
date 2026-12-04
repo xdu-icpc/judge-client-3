@@ -133,10 +133,12 @@ fn thirty_two() -> NonZeroU64 {
     NonZeroU64::try_from(32).unwrap()
 }
 
+#[cfg(feature = "hustoj")]
 fn home_judge() -> PathBuf {
     "/home/judge".into()
 }
 
+#[cfg(feature = "hustoj")]
 #[allow(dead_code)]
 #[derive(Debug, Deserialize)]
 struct Hust {
@@ -146,6 +148,7 @@ struct Hust {
     oj_home: PathBuf,
 }
 
+#[cfg(feature = "hustoj")]
 impl Default for Hust {
     fn default() -> Self {
         Self {
